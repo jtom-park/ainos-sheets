@@ -1,11 +1,11 @@
 # 아이노스 악보함
 
-키별(A~G)로 분류한 아이노스 찬양 악보 437곡을 모아 보는 정적 웹페이지입니다.
+키별(A~G)로 분류한 아이노스 찬양 악보 440곡을 모아 보는 정적 웹페이지입니다.
 GitHub Pages(`https://jtom-park.github.io/ainos-sheets/`)에서 바로 열 수 있도록 외부 파일·스프라이트 의존성 없이 `index.html` 하나로 동작합니다.
 
 ## 주요 기능
 
-- **437곡 전체 목록** — 키 배지, 곡명, `수정본`·`부분` 태그
+- **440곡 전체 목록** — 키 배지, 곡명, `수정본`·`부분` 태그
 - **곡 클릭** → 해당 PDF의 공개 Google Drive 링크(`https://drive.google.com/file/d/{ID}/view`)를 새 탭으로 열기
 - **상단 `구글 드라이브 폴더 열기`** → [악보 폴더](https://drive.google.com/drive/folders/13YXphwwCb7uj-gTIDcYOlOppRsjtrdvE)
 - **필터** — 전체 보기 / `[수정]만` / `유튜브 있음`
