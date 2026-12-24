@@ -19,6 +19,8 @@
   --red: #D93025;
   --amber: #D97706;
   --green: #188038;
+  --accent: #4338CA;
+  --accent-bg: rgb(67 56 202 / .10);
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -33,9 +35,12 @@
     --red: #F28B82;
     --amber: #FBBF24;
     --green: #81C995;
+    --accent: #A5B4FC;
+    --accent-bg: rgb(165 180 252 / .16);
   }
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -143,6 +148,57 @@ body {
   color: #111214;
 }
 .hero-chip:active { transform: scale(.97); }
+
+.view-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 4px;
+}
+.view-tab {
+  appearance: none;
+  border: 0;
+  flex: 1;
+  min-height: 42px;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+}
+.view-tab .cnt {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--quiet);
+  background: var(--fill);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+.view-tab.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+.view-tab.active .cnt {
+  color: var(--on-key);
+  background: transparent;
+  opacity: .75;
+}
+.view-tab:active { transform: scale(.97); }
+
+.all-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
 
 .controls {
   background: var(--card);
@@ -321,6 +377,16 @@ body {
   color: var(--red);
   font-weight: 600;
 }
+.tag-conti {
+  color: var(--accent);
+  background: var(--accent-bg);
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.45;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
 .row-actions {
   display: flex;
   align-items: center;
@@ -384,6 +450,111 @@ body {
   color: var(--faint);
   text-align: center;
 }
+
+.conti-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.conti-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 16px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.conti-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 10px;
+}
+.conti-heading {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.conti-heading .dot {
+  color: var(--faint);
+  font-weight: 500;
+}
+.conti-heading .svc {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+.conti-count {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border-radius: 999px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+.conti-songs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.conti-song {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px;
+  border-radius: 12px;
+}
+.conti-num {
+  flex: 0 0 auto;
+  width: 20px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--faint);
+}
+.conti-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+.conti-song-title {
+  min-width: 0;
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.key-pill.wide {
+  width: auto;
+  min-width: 32px;
+  padding: 0 6px;
+  font-size: 12px;
+  letter-spacing: -0.02em;
+}
+.conti-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.conti-actions:empty { display: none; }
 
 .sheet-backdrop {
   position: fixed;
@@ -485,13 +656,19 @@ body {
     <div class="hero-actions">
       <a class="drive-btn" href="https://drive.google.com/drive/folders/13YXphwwCb7uj-gTIDcYOlOppRsjtrdvE" target="_blank" rel="noopener"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>구글 드라이브 폴더 열기</a>
     </div>
-    <div class="hero-filters" role="group" aria-label="악보 필터">
+    <div class="hero-filters" id="heroFilters" role="group" aria-label="악보 필터">
       <button type="button" class="hero-chip active" data-mode="all">전체 보기</button>
       <button type="button" class="hero-chip" data-mode="edited">[수정]만</button>
       <button type="button" class="hero-chip" data-mode="yt">유튜브 있음</button>
     </div>
   </header>
 
+  <nav class="view-tabs" role="tablist" aria-label="화면 전환">
+    <button type="button" class="view-tab active" role="tab" id="tabAll" aria-selected="true" aria-controls="allView" data-view="all">전체 악보<span class="cnt">442</span></button>
+    <button type="button" class="view-tab" role="tab" id="tabConti" aria-selected="false" aria-controls="contiView" data-view="conti">콘티 히스토리<span class="cnt">2</span></button>
+  </nav>
+
+  <div id="allView" class="all-view" role="tabpanel" aria-labelledby="tabAll">
   <section class="controls">
     <div class="search-box">
       <svg class="glyph search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -723,7 +900,7 @@ body {
 <div class="song-row" data-id="1hbdJysiJ5aQp26fwvgcnlowfcqBr0FXN" data-key="D" data-edited="0" data-search="주님 말씀하시면"><a class="song-main" href="https://drive.google.com/file/d/1hbdJysiJ5aQp26fwvgcnlowfcqBr0FXN/view" target="_blank" rel="noopener"><div class="key-pill">D</div><div class="song-info"><div class="song-title">주님 말씀하시면</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1hbdJysiJ5aQp26fwvgcnlowfcqBr0FXN" aria-label="주님 말씀하시면 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1x63qcF2RhNGD0kmqa9GPyXbBVitdXmdF" data-key="D" data-edited="0" data-search="주님을 바라봅니다"><a class="song-main" href="https://drive.google.com/file/d/1x63qcF2RhNGD0kmqa9GPyXbBVitdXmdF/view" target="_blank" rel="noopener"><div class="key-pill">D</div><div class="song-info"><div class="song-title">주님을 바라봅니다</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1x63qcF2RhNGD0kmqa9GPyXbBVitdXmdF" aria-label="주님을 바라봅니다 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1v1Nsc-hvP1vI0bvNq_eJ8I4ueg7dT2v3" data-key="D" data-edited="0" data-search="주님의 성령 지금 이곳에"><a class="song-main" href="https://drive.google.com/file/d/1v1Nsc-hvP1vI0bvNq_eJ8I4ueg7dT2v3/view" target="_blank" rel="noopener"><div class="key-pill">D</div><div class="song-info"><div class="song-title">주님의 성령 지금 이곳에</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1v1Nsc-hvP1vI0bvNq_eJ8I4ueg7dT2v3" aria-label="주님의 성령 지금 이곳에 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
-<div class="song-row" data-id="1PcFiRaNNKqVaBytQq8w10wyDIJtLorWg" data-key="D" data-edited="0" data-search="주와 같이 길 가는 것"><a class="song-main" href="https://drive.google.com/file/d/1PcFiRaNNKqVaBytQq8w10wyDIJtLorWg/view" target="_blank" rel="noopener"><div class="key-pill">D</div><div class="song-info"><div class="song-title">주와 같이 길 가는 것</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1PcFiRaNNKqVaBytQq8w10wyDIJtLorWg" aria-label="주와 같이 길 가는 것 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
+<div class="song-row" data-id="1PcFiRaNNKqVaBytQq8w10wyDIJtLorWg" data-key="D" data-edited="0" data-search="주와 같이 길 가는 것"><a class="song-main" href="https://drive.google.com/file/d/1PcFiRaNNKqVaBytQq8w10wyDIJtLorWg/view" target="_blank" rel="noopener"><div class="key-pill">D</div><div class="song-info"><div class="song-title">주와 같이 길 가는 것</div><div class="song-tags"><span class="tag-conti">최근 12/27</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1PcFiRaNNKqVaBytQq8w10wyDIJtLorWg" aria-label="주와 같이 길 가는 것 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1hRgOpWKsne6Cjioo4oxpzCkLe9yz5sg6" data-key="D" data-edited="0" data-search="주의 은혜라"><a class="song-main" href="https://drive.google.com/file/d/1hRgOpWKsne6Cjioo4oxpzCkLe9yz5sg6/view" target="_blank" rel="noopener"><div class="key-pill">D</div><div class="song-info"><div class="song-title">주의 은혜라</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1hRgOpWKsne6Cjioo4oxpzCkLe9yz5sg6" aria-label="주의 은혜라 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1g8P0ONqt2iaFm56IrpOFPoGgTm2V0VON" data-key="D" data-edited="0" data-search="지극히 높으신 주"><a class="song-main" href="https://drive.google.com/file/d/1g8P0ONqt2iaFm56IrpOFPoGgTm2V0VON/view" target="_blank" rel="noopener"><div class="key-pill">D</div><div class="song-info"><div class="song-title">지극히 높으신 주</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1g8P0ONqt2iaFm56IrpOFPoGgTm2V0VON" aria-label="지극히 높으신 주 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1GxC0MZW_l4v6s8abR4Gbl6yi77xxB5ib" data-key="D" data-edited="0" data-search="지금 우리가"><a class="song-main" href="https://drive.google.com/file/d/1GxC0MZW_l4v6s8abR4Gbl6yi77xxB5ib/view" target="_blank" rel="noopener"><div class="key-pill">D</div><div class="song-info"><div class="song-title">지금 우리가</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1GxC0MZW_l4v6s8abR4Gbl6yi77xxB5ib" aria-label="지금 우리가 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
@@ -755,7 +932,7 @@ body {
 <div class="song-row" data-id="1veDD7Jk3LpXuCXA0_YRtkPtVF-SPUXIO" data-key="E" data-edited="0" data-search="당신은 영광의 왕"><a class="song-main" href="https://drive.google.com/file/d/1veDD7Jk3LpXuCXA0_YRtkPtVF-SPUXIO/view" target="_blank" rel="noopener"><div class="key-pill">E</div><div class="song-info"><div class="song-title">당신은 영광의 왕</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1veDD7Jk3LpXuCXA0_YRtkPtVF-SPUXIO" aria-label="당신은 영광의 왕 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1QVZtDpZ8dzuCrhMZr3W_24mvWAjJYwFJ" data-key="E" data-edited="0" data-search="두 손 들고 찬양합니다 &amp; 나를 지으신 주님"><a class="song-main" href="https://drive.google.com/file/d/1QVZtDpZ8dzuCrhMZr3W_24mvWAjJYwFJ/view" target="_blank" rel="noopener"><div class="key-pill">E</div><div class="song-info"><div class="song-title">두 손 들고 찬양합니다 &amp; 나를 지으신 주님</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1QVZtDpZ8dzuCrhMZr3W_24mvWAjJYwFJ" aria-label="두 손 들고 찬양합니다 &amp; 나를 지으신 주님 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="107BFUlrm7lkPlrkQ3dlgWX-yNMEfJPY5" data-key="E" data-edited="0" data-search="무엇이 변치 않아"><a class="song-main" href="https://drive.google.com/file/d/107BFUlrm7lkPlrkQ3dlgWX-yNMEfJPY5/view" target="_blank" rel="noopener"><div class="key-pill">E</div><div class="song-info"><div class="song-title">무엇이 변치 않아</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="107BFUlrm7lkPlrkQ3dlgWX-yNMEfJPY5" aria-label="무엇이 변치 않아 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
-<div class="song-row" data-id="1Gt_xPo0V4DltAz6-08N8qYoWrjdW-WbD" data-key="E" data-edited="0" data-search="문들아 머리 들어라 (콘티메모)"><a class="song-main" href="https://drive.google.com/file/d/1Gt_xPo0V4DltAz6-08N8qYoWrjdW-WbD/view" target="_blank" rel="noopener"><div class="key-pill">E</div><div class="song-info"><div class="song-title">문들아 머리 들어라 (콘티메모)</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1Gt_xPo0V4DltAz6-08N8qYoWrjdW-WbD" aria-label="문들아 머리 들어라 (콘티메모) 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
+<div class="song-row" data-id="1Gt_xPo0V4DltAz6-08N8qYoWrjdW-WbD" data-key="E" data-edited="0" data-search="문들아 머리 들어라 (콘티메모)"><a class="song-main" href="https://drive.google.com/file/d/1Gt_xPo0V4DltAz6-08N8qYoWrjdW-WbD/view" target="_blank" rel="noopener"><div class="key-pill">E</div><div class="song-info"><div class="song-title">문들아 머리 들어라 (콘티메모)</div><div class="song-tags"><span class="tag-conti">최근 12/27</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1Gt_xPo0V4DltAz6-08N8qYoWrjdW-WbD" aria-label="문들아 머리 들어라 (콘티메모) 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1478pOZQkT-u4MDbD-tDPeUcNWu-XBD9U" data-key="E" data-edited="0" data-search="물이 바다 덮음같이 (콘티메모)"><a class="song-main" href="https://drive.google.com/file/d/1478pOZQkT-u4MDbD-tDPeUcNWu-XBD9U/view" target="_blank" rel="noopener"><div class="key-pill">E</div><div class="song-info"><div class="song-title">물이 바다 덮음같이 (콘티메모)</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1478pOZQkT-u4MDbD-tDPeUcNWu-XBD9U" aria-label="물이 바다 덮음같이 (콘티메모) 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="193R5eyizZ3mLibF3aNMPU8xhFzpE9-G_" data-key="E" data-edited="0" data-search="빛 되신 주"><a class="song-main" href="https://drive.google.com/file/d/193R5eyizZ3mLibF3aNMPU8xhFzpE9-G_/view" target="_blank" rel="noopener"><div class="key-pill">E</div><div class="song-info"><div class="song-title">빛 되신 주</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="193R5eyizZ3mLibF3aNMPU8xhFzpE9-G_" aria-label="빛 되신 주 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1PfCg9IxjcR0FT0B7Cvjxh_ADrFleAOga" data-key="E" data-edited="0" data-search="사람을 살리는 노래"><a class="song-main" href="https://drive.google.com/file/d/1PfCg9IxjcR0FT0B7Cvjxh_ADrFleAOga/view" target="_blank" rel="noopener"><div class="key-pill">E</div><div class="song-info"><div class="song-title">사람을 살리는 노래</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1PfCg9IxjcR0FT0B7Cvjxh_ADrFleAOga" aria-label="사람을 살리는 노래 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
@@ -767,7 +944,7 @@ body {
 <div class="song-row" data-id="1vaPHAakBpqE5d71-CurJMwbCQ0VOAgSp" data-key="E" data-edited="0" data-search="옳은 길 따르라 의의 길을"><a class="song-main" href="https://drive.google.com/file/d/1vaPHAakBpqE5d71-CurJMwbCQ0VOAgSp/view" target="_blank" rel="noopener"><div class="key-pill">E</div><div class="song-info"><div class="song-title">옳은 길 따르라 의의 길을</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1vaPHAakBpqE5d71-CurJMwbCQ0VOAgSp" aria-label="옳은 길 따르라 의의 길을 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1mFU3on7CF42AYbPCJplo6VlhWgs-7wq6" data-key="E" data-edited="0" data-search="우리 함께 기도해"><a class="song-main" href="https://drive.google.com/file/d/1mFU3on7CF42AYbPCJplo6VlhWgs-7wq6/view" target="_blank" rel="noopener"><div class="key-pill">E</div><div class="song-info"><div class="song-title">우리 함께 기도해</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1mFU3on7CF42AYbPCJplo6VlhWgs-7wq6" aria-label="우리 함께 기도해 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="14azqwwF_1YCjqui8HMJwF5vblD3MZBjy" data-key="E" data-edited="0" data-search="원하고 바라고 기도합니다"><a class="song-main" href="https://drive.google.com/file/d/14azqwwF_1YCjqui8HMJwF5vblD3MZBjy/view" target="_blank" rel="noopener"><div class="key-pill">E</div><div class="song-info"><div class="song-title">원하고 바라고 기도합니다</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="14azqwwF_1YCjqui8HMJwF5vblD3MZBjy" aria-label="원하고 바라고 기도합니다 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
-<div class="song-row" data-id="1zUBEOnFlq0WzY7QZ64_puGQLIxoHu3od" data-key="E" data-edited="0" data-search="이 땅 위에 오신 &amp; 당신은 영광의 왕"><a class="song-main" href="https://drive.google.com/file/d/1zUBEOnFlq0WzY7QZ64_puGQLIxoHu3od/view" target="_blank" rel="noopener"><div class="key-pill">E</div><div class="song-info"><div class="song-title">이 땅 위에 오신 &amp; 당신은 영광의 왕</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1zUBEOnFlq0WzY7QZ64_puGQLIxoHu3od" aria-label="이 땅 위에 오신 &amp; 당신은 영광의 왕 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
+<div class="song-row" data-id="1zUBEOnFlq0WzY7QZ64_puGQLIxoHu3od" data-key="E" data-edited="0" data-search="이 땅 위에 오신 &amp; 당신은 영광의 왕"><a class="song-main" href="https://drive.google.com/file/d/1zUBEOnFlq0WzY7QZ64_puGQLIxoHu3od/view" target="_blank" rel="noopener"><div class="key-pill">E</div><div class="song-info"><div class="song-title">이 땅 위에 오신 &amp; 당신은 영광의 왕</div><div class="song-tags"><span class="tag-conti">최근 12/27</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1zUBEOnFlq0WzY7QZ64_puGQLIxoHu3od" aria-label="이 땅 위에 오신 &amp; 당신은 영광의 왕 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1kQH1Ijps1DPdGHxCgfvt401zOxvZyAW9" data-key="E" data-edited="0" data-search="저 높은 곳을 향하여"><a class="song-main" href="https://drive.google.com/file/d/1kQH1Ijps1DPdGHxCgfvt401zOxvZyAW9/view" target="_blank" rel="noopener"><div class="key-pill">E</div><div class="song-info"><div class="song-title">저 높은 곳을 향하여</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1kQH1Ijps1DPdGHxCgfvt401zOxvZyAW9" aria-label="저 높은 곳을 향하여 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1HrcsUX3ZR23RYZvG060_u2Z7b3Z3CamF" data-key="E" data-edited="0" data-search="주 앞에 엎드려 경배합니다"><a class="song-main" href="https://drive.google.com/file/d/1HrcsUX3ZR23RYZvG060_u2Z7b3Z3CamF/view" target="_blank" rel="noopener"><div class="key-pill">E</div><div class="song-info"><div class="song-title">주 앞에 엎드려 경배합니다</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1HrcsUX3ZR23RYZvG060_u2Z7b3Z3CamF" aria-label="주 앞에 엎드려 경배합니다 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1UAsApNxQ-ciiJSLcPtX8zqWNUHzqjUqD" data-key="E" data-edited="0" data-search="주 앞에 엎드려"><a class="song-main" href="https://drive.google.com/file/d/1UAsApNxQ-ciiJSLcPtX8zqWNUHzqjUqD/view" target="_blank" rel="noopener"><div class="key-pill">E</div><div class="song-info"><div class="song-title">주 앞에 엎드려</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1UAsApNxQ-ciiJSLcPtX8zqWNUHzqjUqD" aria-label="주 앞에 엎드려 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
@@ -779,7 +956,7 @@ body {
 <div class="song-row" data-id="1CBI3BCbBW5C1_Wh98dgLuW7eD_XJcsg2" data-key="E" data-edited="0" data-search="하나님의 사랑이"><a class="song-main" href="https://drive.google.com/file/d/1CBI3BCbBW5C1_Wh98dgLuW7eD_XJcsg2/view" target="_blank" rel="noopener"><div class="key-pill">E</div><div class="song-info"><div class="song-title">하나님의 사랑이</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1CBI3BCbBW5C1_Wh98dgLuW7eD_XJcsg2" aria-label="하나님의 사랑이 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1ce2yYlFyqSZ_MLJGLIAJn2pIgBVIPZBx" data-key="E" data-edited="0" data-search="형제의 모습 속에"><a class="song-main" href="https://drive.google.com/file/d/1ce2yYlFyqSZ_MLJGLIAJn2pIgBVIPZBx/view" target="_blank" rel="noopener"><div class="key-pill">E</div><div class="song-info"><div class="song-title">형제의 모습 속에</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1ce2yYlFyqSZ_MLJGLIAJn2pIgBVIPZBx" aria-label="형제의 모습 속에 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1nFMLX1Ouwg4--SHb_S3OcjDCuQLmHMDe" data-key="F" data-edited="1" data-search="[수정] 거룩하신 하나님 주께 감사드리세"><a class="song-main" href="https://drive.google.com/file/d/1nFMLX1Ouwg4--SHb_S3OcjDCuQLmHMDe/view" target="_blank" rel="noopener"><div class="key-pill">F</div><div class="song-info"><div class="song-title">거룩하신 하나님 주께 감사드리세</div><div class="song-tags"><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1nFMLX1Ouwg4--SHb_S3OcjDCuQLmHMDe" aria-label="거룩하신 하나님 주께 감사드리세 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
-<div class="song-row" data-id="1Vnp4LlXTPF7e6dgo2dirURPViSvTBjS8" data-key="F" data-edited="1" data-search="[수정] 기뻐하며 경배하세 &amp; 천사들의 노래가 (풀악보) (2)"><a class="song-main" href="https://drive.google.com/file/d/1Vnp4LlXTPF7e6dgo2dirURPViSvTBjS8/view" target="_blank" rel="noopener"><div class="key-pill">F</div><div class="song-info"><div class="song-title">기뻐하며 경배하세 &amp; 천사들의 노래가 (풀악보) (2)</div><div class="song-tags"><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1Vnp4LlXTPF7e6dgo2dirURPViSvTBjS8" aria-label="기뻐하며 경배하세 &amp; 천사들의 노래가 (풀악보) (2) 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
+<div class="song-row" data-id="1Vnp4LlXTPF7e6dgo2dirURPViSvTBjS8" data-key="F" data-edited="1" data-search="[수정] 기뻐하며 경배하세 &amp; 천사들의 노래가 (풀악보) (2)"><a class="song-main" href="https://drive.google.com/file/d/1Vnp4LlXTPF7e6dgo2dirURPViSvTBjS8/view" target="_blank" rel="noopener"><div class="key-pill">F</div><div class="song-info"><div class="song-title">기뻐하며 경배하세 &amp; 천사들의 노래가 (풀악보) (2)</div><div class="song-tags"><span class="tag-conti">최근 12/20</span><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1Vnp4LlXTPF7e6dgo2dirURPViSvTBjS8" aria-label="기뻐하며 경배하세 &amp; 천사들의 노래가 (풀악보) (2) 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1ZvU0Mu8cunLxWjFBtYU3tz3tAho6_e3L" data-key="F" data-edited="1" data-search="[수정] 기뻐하며 경배하세 &amp; 천사들의 노래가 (풀악보)"><a class="song-main" href="https://drive.google.com/file/d/1ZvU0Mu8cunLxWjFBtYU3tz3tAho6_e3L/view" target="_blank" rel="noopener"><div class="key-pill">F</div><div class="song-info"><div class="song-title">기뻐하며 경배하세 &amp; 천사들의 노래가 (풀악보)</div><div class="song-tags"><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1ZvU0Mu8cunLxWjFBtYU3tz3tAho6_e3L" aria-label="기뻐하며 경배하세 &amp; 천사들의 노래가 (풀악보) 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1s8Q7O7tLd95myuMm_hwwiBI9yhmB-qm5" data-key="F" data-edited="1" data-search="[수정] 끝없는 사랑 &amp; 주님은 신실하고"><a class="song-main" href="https://drive.google.com/file/d/1s8Q7O7tLd95myuMm_hwwiBI9yhmB-qm5/view" target="_blank" rel="noopener"><div class="key-pill">F</div><div class="song-info"><div class="song-title">끝없는 사랑 &amp; 주님은 신실하고</div><div class="song-tags"><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1s8Q7O7tLd95myuMm_hwwiBI9yhmB-qm5" aria-label="끝없는 사랑 &amp; 주님은 신실하고 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1LERXrjZ3n79784EDvx13R1FhC3xjrkIL" data-key="F" data-edited="1" data-search="[수정] 나는 주만 높이리"><a class="song-main" href="https://drive.google.com/file/d/1LERXrjZ3n79784EDvx13R1FhC3xjrkIL/view" target="_blank" rel="noopener"><div class="key-pill">F</div><div class="song-info"><div class="song-title">나는 주만 높이리</div><div class="song-tags"><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1LERXrjZ3n79784EDvx13R1FhC3xjrkIL" aria-label="나는 주만 높이리 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
@@ -846,7 +1023,7 @@ body {
 <div class="song-row" data-id="1ryDnAG-ePHSrp_oDleOwvCPeDM7GEShX" data-key="F" data-edited="0" data-search="함께 지어져 가네"><a class="song-main" href="https://drive.google.com/file/d/1ryDnAG-ePHSrp_oDleOwvCPeDM7GEShX/view" target="_blank" rel="noopener"><div class="key-pill">F</div><div class="song-info"><div class="song-title">함께 지어져 가네</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1ryDnAG-ePHSrp_oDleOwvCPeDM7GEShX" aria-label="함께 지어져 가네 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1CQvr0Z0vQdc4zNCjOpuo1GKQhhHvQHN0" data-key="G" data-edited="1" data-search="[수정] 그 날에 도적같이 (2)"><a class="song-main" href="https://drive.google.com/file/d/1CQvr0Z0vQdc4zNCjOpuo1GKQhhHvQHN0/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">그 날에 도적같이 (2)</div><div class="song-tags"><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1CQvr0Z0vQdc4zNCjOpuo1GKQhhHvQHN0" aria-label="그 날에 도적같이 (2) 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="107TIpBoJEUJGXY7u8-3-5Y2PHiQLrqaJ" data-key="G" data-edited="1" data-search="[수정] 그 날에 도적같이"><a class="song-main" href="https://drive.google.com/file/d/107TIpBoJEUJGXY7u8-3-5Y2PHiQLrqaJ/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">그 날에 도적같이</div><div class="song-tags"><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="107TIpBoJEUJGXY7u8-3-5Y2PHiQLrqaJ" aria-label="그 날에 도적같이 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
-<div class="song-row" data-id="1MXWaPzQpLZnqb0dfaeYwoALxqoHcz0gQ" data-key="G" data-edited="1" data-search="[수정] 그 맑고 환한 밤중에 (2)"><a class="song-main" href="https://drive.google.com/file/d/1MXWaPzQpLZnqb0dfaeYwoALxqoHcz0gQ/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">그 맑고 환한 밤중에 (2)</div><div class="song-tags"><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1MXWaPzQpLZnqb0dfaeYwoALxqoHcz0gQ" aria-label="그 맑고 환한 밤중에 (2) 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
+<div class="song-row" data-id="1MXWaPzQpLZnqb0dfaeYwoALxqoHcz0gQ" data-key="G" data-edited="1" data-search="[수정] 그 맑고 환한 밤중에 (2)"><a class="song-main" href="https://drive.google.com/file/d/1MXWaPzQpLZnqb0dfaeYwoALxqoHcz0gQ/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">그 맑고 환한 밤중에 (2)</div><div class="song-tags"><span class="tag-conti">최근 12/20</span><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1MXWaPzQpLZnqb0dfaeYwoALxqoHcz0gQ" aria-label="그 맑고 환한 밤중에 (2) 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1RA8tdRGDn3T14Fqen6CfNA1OSQTRgjmQ" data-key="G" data-edited="1" data-search="[수정] 그 맑고 환한 밤중에"><a class="song-main" href="https://drive.google.com/file/d/1RA8tdRGDn3T14Fqen6CfNA1OSQTRgjmQ/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">그 맑고 환한 밤중에</div><div class="song-tags"><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1RA8tdRGDn3T14Fqen6CfNA1OSQTRgjmQ" aria-label="그 맑고 환한 밤중에 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1wWftWYyV-VMM6nneZ_YwybyhdSf_e62Q" data-key="G" data-edited="1" data-search="[수정] 나 주님의 기쁨되기 원하네"><a class="song-main" href="https://drive.google.com/file/d/1wWftWYyV-VMM6nneZ_YwybyhdSf_e62Q/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">나 주님의 기쁨되기 원하네</div><div class="song-tags"><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1wWftWYyV-VMM6nneZ_YwybyhdSf_e62Q" aria-label="나 주님의 기쁨되기 원하네 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="15ljIugsyq7CXntIJgphWRAGwsKnNKu73" data-key="G" data-edited="1" data-search="[수정] 나의 안에 거하라 (abide in me)"><a class="song-main" href="https://drive.google.com/file/d/15ljIugsyq7CXntIJgphWRAGwsKnNKu73/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">나의 안에 거하라 (Abide In Me)</div><div class="song-tags"><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="15ljIugsyq7CXntIJgphWRAGwsKnNKu73" aria-label="나의 안에 거하라 (Abide In Me) 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
@@ -856,7 +1033,7 @@ body {
 <div class="song-row" data-id="1IbIBXVLtrtT-bemerLYyBtoCOyv5XTO1" data-key="G" data-edited="1" data-search="[수정] 다 와서 찬양해 (2)"><a class="song-main" href="https://drive.google.com/file/d/1IbIBXVLtrtT-bemerLYyBtoCOyv5XTO1/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">다 와서 찬양해 (2)</div><div class="song-tags"><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1IbIBXVLtrtT-bemerLYyBtoCOyv5XTO1" aria-label="다 와서 찬양해 (2) 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="14sy4qz1YMapDwLzn0fSzFa-stoEYuyfW" data-key="G" data-edited="1" data-search="[수정] 다 와서 찬양해"><a class="song-main" href="https://drive.google.com/file/d/14sy4qz1YMapDwLzn0fSzFa-stoEYuyfW/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">다 와서 찬양해</div><div class="song-tags"><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="14sy4qz1YMapDwLzn0fSzFa-stoEYuyfW" aria-label="다 와서 찬양해 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="11bzBS-VueCvJ6sePIbydY3COWIN_G-ZB" data-key="G" data-edited="1" data-search="[수정] 당신은 영광의 왕 (2)"><a class="song-main" href="https://drive.google.com/file/d/11bzBS-VueCvJ6sePIbydY3COWIN_G-ZB/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">당신은 영광의 왕 (2)</div><div class="song-tags"><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="11bzBS-VueCvJ6sePIbydY3COWIN_G-ZB" aria-label="당신은 영광의 왕 (2) 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
-<div class="song-row" data-id="1ew7P77hqHPDy3Ig3XIjAzEwfJofENRCT" data-key="G" data-edited="1" data-search="[수정] 당신은 영광의 왕 (3)"><a class="song-main" href="https://drive.google.com/file/d/1ew7P77hqHPDy3Ig3XIjAzEwfJofENRCT/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">당신은 영광의 왕 (3)</div><div class="song-tags"><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1ew7P77hqHPDy3Ig3XIjAzEwfJofENRCT" aria-label="당신은 영광의 왕 (3) 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
+<div class="song-row" data-id="1ew7P77hqHPDy3Ig3XIjAzEwfJofENRCT" data-key="G" data-edited="1" data-search="[수정] 당신은 영광의 왕 (3)"><a class="song-main" href="https://drive.google.com/file/d/1ew7P77hqHPDy3Ig3XIjAzEwfJofENRCT/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">당신은 영광의 왕 (3)</div><div class="song-tags"><span class="tag-conti">최근 12/20</span><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1ew7P77hqHPDy3Ig3XIjAzEwfJofENRCT" aria-label="당신은 영광의 왕 (3) 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="11QiaLlwQIbWlFPVIvrIEYdO8D6jwHx1Y" data-key="G" data-edited="1" data-search="[수정] 당신은 영광의 왕"><a class="song-main" href="https://drive.google.com/file/d/11QiaLlwQIbWlFPVIvrIEYdO8D6jwHx1Y/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">당신은 영광의 왕</div><div class="song-tags"><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="11QiaLlwQIbWlFPVIvrIEYdO8D6jwHx1Y" aria-label="당신은 영광의 왕 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1Xs6ptr7Q_770P5F-f8scYP6oZj9qQymB" data-key="G" data-edited="1" data-search="[수정] 무화과 나뭇잎이 마르고"><a class="song-main" href="https://drive.google.com/file/d/1Xs6ptr7Q_770P5F-f8scYP6oZj9qQymB/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">무화과 나뭇잎이 마르고</div><div class="song-tags"><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1Xs6ptr7Q_770P5F-f8scYP6oZj9qQymB" aria-label="무화과 나뭇잎이 마르고 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1qNzptFH0LCa_2kmJZ63HC-r0GC88QT7O" data-key="G" data-edited="1" data-search="[수정] 믿음이 없이는"><a class="song-main" href="https://drive.google.com/file/d/1qNzptFH0LCa_2kmJZ63HC-r0GC88QT7O/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">믿음이 없이는</div><div class="song-tags"><span class="tag-edit">수정본</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1qNzptFH0LCa_2kmJZ63HC-r0GC88QT7O" aria-label="믿음이 없이는 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
@@ -952,11 +1129,11 @@ body {
 <div class="song-row" data-id="1DYGMj_YJfy8ytdxR63X1cN2xZyxhx5xa" data-key="G" data-edited="0" data-search="주의 친절한 팔에 안기세"><a class="song-main" href="https://drive.google.com/file/d/1DYGMj_YJfy8ytdxR63X1cN2xZyxhx5xa/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">주의 친절한 팔에 안기세</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1DYGMj_YJfy8ytdxR63X1cN2xZyxhx5xa" aria-label="주의 친절한 팔에 안기세 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1oismOzHCn9_xvh-4SqKtDOZ_VdCcFk76" data-key="G" data-edited="0" data-search="주품에"><a class="song-main" href="https://drive.google.com/file/d/1oismOzHCn9_xvh-4SqKtDOZ_VdCcFk76/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">주품에</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1oismOzHCn9_xvh-4SqKtDOZ_VdCcFk76" aria-label="주품에 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1DIuMBqS0NIfhB32euQaFi3GoY51CKB0o" data-key="G" data-edited="0" data-search="찬양이 언제나 넘치면"><a class="song-main" href="https://drive.google.com/file/d/1DIuMBqS0NIfhB32euQaFi3GoY51CKB0o/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">찬양이 언제나 넘치면</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1DIuMBqS0NIfhB32euQaFi3GoY51CKB0o" aria-label="찬양이 언제나 넘치면 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
-<div class="song-row" data-id="1HLPnVS-gFSVARVWs0tVoHNiZFchHkbAC" data-key="G" data-edited="0" data-search="참 반가운 성도여"><a class="song-main" href="https://drive.google.com/file/d/1HLPnVS-gFSVARVWs0tVoHNiZFchHkbAC/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">참 반가운 성도여</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1HLPnVS-gFSVARVWs0tVoHNiZFchHkbAC" aria-label="참 반가운 성도여 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
+<div class="song-row" data-id="1HLPnVS-gFSVARVWs0tVoHNiZFchHkbAC" data-key="G" data-edited="0" data-search="참 반가운 성도여"><a class="song-main" href="https://drive.google.com/file/d/1HLPnVS-gFSVARVWs0tVoHNiZFchHkbAC/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">참 반가운 성도여</div><div class="song-tags"><span class="tag-conti">최근 12/20</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1HLPnVS-gFSVARVWs0tVoHNiZFchHkbAC" aria-label="참 반가운 성도여 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1l4WeE1mnLWYBFxAa6MqESb7xdE7pQaCo" data-key="G" data-edited="0" data-search="천국은 마치"><a class="song-main" href="https://drive.google.com/file/d/1l4WeE1mnLWYBFxAa6MqESb7xdE7pQaCo/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">천국은 마치</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1l4WeE1mnLWYBFxAa6MqESb7xdE7pQaCo" aria-label="천국은 마치 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
-<div class="song-row" data-id="1_N3t0pF8iDmTVVQbLt90rV_RGcPV4ptD" data-key="G" data-edited="0" data-search="충만 &amp; 푯대를 향하여 (콘티메모)"><a class="song-main" href="https://drive.google.com/file/d/1_N3t0pF8iDmTVVQbLt90rV_RGcPV4ptD/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">충만 &amp; 푯대를 향하여 (콘티메모)</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1_N3t0pF8iDmTVVQbLt90rV_RGcPV4ptD" aria-label="충만 &amp; 푯대를 향하여 (콘티메모) 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
+<div class="song-row" data-id="1_N3t0pF8iDmTVVQbLt90rV_RGcPV4ptD" data-key="G" data-edited="0" data-search="충만 &amp; 푯대를 향하여 (콘티메모)"><a class="song-main" href="https://drive.google.com/file/d/1_N3t0pF8iDmTVVQbLt90rV_RGcPV4ptD/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">충만 &amp; 푯대를 향하여 (콘티메모)</div><div class="song-tags"><span class="tag-conti">최근 12/27</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1_N3t0pF8iDmTVVQbLt90rV_RGcPV4ptD" aria-label="충만 &amp; 푯대를 향하여 (콘티메모) 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1JhD3IFqoe20yaFopwLG7jgfQD1NtOAoC" data-key="G" data-edited="0" data-search="충만 (2)"><a class="song-main" href="https://drive.google.com/file/d/1JhD3IFqoe20yaFopwLG7jgfQD1NtOAoC/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">충만 (2)</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1JhD3IFqoe20yaFopwLG7jgfQD1NtOAoC" aria-label="충만 (2) 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
-<div class="song-row" data-id="1nGotUXGl_8TYfgmZvvqeTlG6h-c8kcSw" data-key="G" data-edited="0" data-search="충만"><a class="song-main" href="https://drive.google.com/file/d/1nGotUXGl_8TYfgmZvvqeTlG6h-c8kcSw/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">충만</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1nGotUXGl_8TYfgmZvvqeTlG6h-c8kcSw" aria-label="충만 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
+<div class="song-row" data-id="1nGotUXGl_8TYfgmZvvqeTlG6h-c8kcSw" data-key="G" data-edited="0" data-search="충만"><a class="song-main" href="https://drive.google.com/file/d/1nGotUXGl_8TYfgmZvvqeTlG6h-c8kcSw/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">충만</div><div class="song-tags"><span class="tag-conti">최근 12/20</span></div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1nGotUXGl_8TYfgmZvvqeTlG6h-c8kcSw" aria-label="충만 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1tYLGVYyeAVMb1vtBAe6znn_EnwF9tedG" data-key="G" data-edited="0" data-search="하나님을 만나요 (콘티메모)"><a class="song-main" href="https://drive.google.com/file/d/1tYLGVYyeAVMb1vtBAe6znn_EnwF9tedG/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">하나님을 만나요 (콘티메모)</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1tYLGVYyeAVMb1vtBAe6znn_EnwF9tedG" aria-label="하나님을 만나요 (콘티메모) 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="1VbygskoDTxHGNwNX_66ImjOTcOYt2UDn" data-key="G" data-edited="0" data-search="하나님의 부르심"><a class="song-main" href="https://drive.google.com/file/d/1VbygskoDTxHGNwNX_66ImjOTcOYt2UDn/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">하나님의 부르심</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="1VbygskoDTxHGNwNX_66ImjOTcOYt2UDn" aria-label="하나님의 부르심 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
 <div class="song-row" data-id="11dE8UwENXBzCtgVI30hdSIwHrHHfn8Fs" data-key="G" data-edited="0" data-search="하나님의 사랑을"><a class="song-main" href="https://drive.google.com/file/d/11dE8UwENXBzCtgVI30hdSIwHrHHfn8Fs/view" target="_blank" rel="noopener"><div class="key-pill">G</div><div class="song-info"><div class="song-title">하나님의 사랑을</div></div></a><div class="row-actions"><button type="button" class="btn btn-fill" data-edit-yt="11dE8UwENXBzCtgVI30hdSIwHrHHfn8Fs" aria-label="하나님의 사랑을 유튜브 링크 설정"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>유튜브</button></div></div>
@@ -964,6 +1141,13 @@ body {
     <div id="emptyState" class="empty">조건에 맞는 악보가 없어요.</div>
   </section>
   <p class="note">악보를 누르면 구글 드라이브에서 열립니다. 기본 등록된 유튜브 링크는 모든 기기에서 보이고, 직접 바꾼 링크는 이 브라우저에만 저장돼요.</p>
+  </div>
+
+  <section id="contiView" class="conti-view" role="tabpanel" aria-labelledby="tabConti" hidden>
+<article class="conti-card"><div class="conti-head"><h2 class="conti-heading"><span class="date">2026-12-27</span><span class="dot">·</span><span class="svc">주일 2부</span></h2><span class="conti-count">4곡</span></div><ol class="conti-songs"><li class="conti-song" data-id="1_N3t0pF8iDmTVVQbLt90rV_RGcPV4ptD" data-title="충만 &amp; 푯대를 향하여"><span class="conti-num">1</span><a class="conti-main" href="https://drive.google.com/file/d/1_N3t0pF8iDmTVVQbLt90rV_RGcPV4ptD/view" target="_blank" rel="noopener" aria-label="충만 &amp; 푯대를 향하여 악보 열기"><span class="key-pill">G</span><span class="conti-song-title">충만 &amp; 푯대를 향하여</span></a><div class="conti-actions"></div></li><li class="conti-song" data-id="1Gt_xPo0V4DltAz6-08N8qYoWrjdW-WbD" data-title="문들아 머리 들어라"><span class="conti-num">2</span><a class="conti-main" href="https://drive.google.com/file/d/1Gt_xPo0V4DltAz6-08N8qYoWrjdW-WbD/view" target="_blank" rel="noopener" aria-label="문들아 머리 들어라 악보 열기"><span class="key-pill">E</span><span class="conti-song-title">문들아 머리 들어라</span></a><div class="conti-actions"></div></li><li class="conti-song" data-id="1PcFiRaNNKqVaBytQq8w10wyDIJtLorWg" data-title="주와 같이 길 가는 것"><span class="conti-num">3</span><a class="conti-main" href="https://drive.google.com/file/d/1PcFiRaNNKqVaBytQq8w10wyDIJtLorWg/view" target="_blank" rel="noopener" aria-label="주와 같이 길 가는 것 악보 열기"><span class="key-pill">D</span><span class="conti-song-title">주와 같이 길 가는 것</span></a><div class="conti-actions"></div></li><li class="conti-song" data-id="1zUBEOnFlq0WzY7QZ64_puGQLIxoHu3od" data-title="이 땅 위에 오신 &amp; 당신은 영광의 왕"><span class="conti-num">4</span><a class="conti-main" href="https://drive.google.com/file/d/1zUBEOnFlq0WzY7QZ64_puGQLIxoHu3od/view" target="_blank" rel="noopener" aria-label="이 땅 위에 오신 &amp; 당신은 영광의 왕 악보 열기"><span class="key-pill">E</span><span class="conti-song-title">이 땅 위에 오신 &amp; 당신은 영광의 왕</span></a><div class="conti-actions"></div></li></ol></article>
+<article class="conti-card"><div class="conti-head"><h2 class="conti-heading"><span class="date">2026-12-20</span><span class="dot">·</span><span class="svc">주일 2부</span></h2><span class="conti-count">5곡</span></div><ol class="conti-songs"><li class="conti-song" data-id="1ew7P77hqHPDy3Ig3XIjAzEwfJofENRCT" data-title="당신은 영광의 왕"><span class="conti-num">1</span><a class="conti-main" href="https://drive.google.com/file/d/1ew7P77hqHPDy3Ig3XIjAzEwfJofENRCT/view" target="_blank" rel="noopener" aria-label="당신은 영광의 왕 악보 열기"><span class="key-pill">G</span><span class="conti-song-title">당신은 영광의 왕</span></a><div class="conti-actions"></div></li><li class="conti-song" data-id="1Vnp4LlXTPF7e6dgo2dirURPViSvTBjS8" data-title="기뻐하며 경배하세 &amp; 천사들의 노래가"><span class="conti-num">2</span><a class="conti-main" href="https://drive.google.com/file/d/1Vnp4LlXTPF7e6dgo2dirURPViSvTBjS8/view" target="_blank" rel="noopener" aria-label="기뻐하며 경배하세 &amp; 천사들의 노래가 악보 열기"><span class="key-pill wide">F→G</span><span class="conti-song-title">기뻐하며 경배하세 &amp; 천사들의 노래가</span></a><div class="conti-actions"></div></li><li class="conti-song" data-id="1HLPnVS-gFSVARVWs0tVoHNiZFchHkbAC" data-title="참 반가운 성도여"><span class="conti-num">3</span><a class="conti-main" href="https://drive.google.com/file/d/1HLPnVS-gFSVARVWs0tVoHNiZFchHkbAC/view" target="_blank" rel="noopener" aria-label="참 반가운 성도여 악보 열기"><span class="key-pill">G</span><span class="conti-song-title">참 반가운 성도여</span></a><div class="conti-actions"></div></li><li class="conti-song" data-id="1MXWaPzQpLZnqb0dfaeYwoALxqoHcz0gQ" data-title="그 맑고 환한 밤중에"><span class="conti-num">4</span><a class="conti-main" href="https://drive.google.com/file/d/1MXWaPzQpLZnqb0dfaeYwoALxqoHcz0gQ/view" target="_blank" rel="noopener" aria-label="그 맑고 환한 밤중에 악보 열기"><span class="key-pill">G</span><span class="conti-song-title">그 맑고 환한 밤중에</span></a><div class="conti-actions"></div></li><li class="conti-song" data-id="1nGotUXGl_8TYfgmZvvqeTlG6h-c8kcSw" data-title="충만"><span class="conti-num">5</span><a class="conti-main" href="https://drive.google.com/file/d/1nGotUXGl_8TYfgmZvvqeTlG6h-c8kcSw/view" target="_blank" rel="noopener" aria-label="충만 악보 열기"><span class="key-pill">G</span><span class="conti-song-title">충만</span></a><div class="conti-actions"></div></li></ol></article>
+    <p class="note">곡을 누르면 구글 드라이브 악보가 새 탭에서 열립니다. 유튜브 버튼은 레퍼런스 링크가 등록된 곡에만 표시돼요.</p>
+  </section>
 </div>
 
 <div class="sheet-backdrop" id="ytModal" role="dialog" aria-modal="true" aria-labelledby="ytModalTitle">
@@ -992,6 +1176,7 @@ const PRELOADED_YT = {
 
 let activeKey = "ALL";
 let filterMode = "all";
+let activeView = "all";
 let query = "";
 let editingSongId = null;
 
@@ -1047,6 +1232,35 @@ function esc(s) {
 }
 
 const rows = Array.from(document.querySelectorAll("#songList .song-row"));
+const contiSongs = Array.from(document.querySelectorAll("#contiView .conti-song"));
+
+function syncContiYt() {
+  for (const li of contiSongs) {
+    const yt = getYt(li.dataset.id);
+    const actions = li.querySelector(".conti-actions");
+    if (!actions) continue;
+    if (yt) {
+      actions.innerHTML =
+        `<a class="btn btn-yt" href="${esc(yt)}" target="_blank" rel="noopener" aria-label="${esc(li.dataset.title || "")} 유튜브로 열기">` +
+        `${ICON_PLAY}유튜브</a>`;
+    } else {
+      actions.innerHTML = "";
+    }
+  }
+}
+
+function applyView() {
+  const isConti = activeView === "conti";
+  document.getElementById("allView").hidden = isConti;
+  document.getElementById("contiView").hidden = !isConti;
+  document.getElementById("heroFilters").hidden = isConti;
+  document.querySelectorAll(".view-tab").forEach(t => {
+    const on = t.dataset.view === activeView;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  if (isConti) syncContiYt();
+}
 
 function rowTitle(row) {
   const el = row.querySelector(".song-title");
@@ -1123,6 +1337,7 @@ function saveModal() {
   }
   const row = rows.find(r => r.dataset.id === editingSongId);
   if (row) syncRowYt(row);
+  syncContiYt();
   closeYtModal();
   applyFilters();
 }
@@ -1133,6 +1348,13 @@ document.getElementById("keyTabs").addEventListener("click", e => {
   activeKey = btn.dataset.key;
   document.querySelectorAll(".key-tab").forEach(t => t.classList.toggle("active", t === btn));
   applyFilters();
+});
+
+document.querySelector(".view-tabs").addEventListener("click", e => {
+  const tab = e.target.closest("[data-view]");
+  if (!tab) return;
+  activeView = tab.dataset.view;
+  applyView();
 });
 
 document.querySelector(".hero-filters").addEventListener("click", e => {
@@ -1182,6 +1404,7 @@ document.getElementById("ytDeleteBtn").addEventListener("click", () => {
   setYt(editingSongId, "");
   const row = rows.find(r => r.dataset.id === editingSongId);
   if (row) syncRowYt(row);
+  syncContiYt();
   closeYtModal();
   applyFilters();
 });
@@ -1190,7 +1413,9 @@ document.getElementById("ytSaveBtn").addEventListener("click", saveModal);
 for (const row of rows) {
   if (getYt(row.dataset.id)) syncRowYt(row);
 }
+syncContiYt();
 applyFilters();
+applyView();
 </script>
 </body>
 </html>

@@ -5,7 +5,8 @@ GitHub Pages(`https://jtom-park.github.io/ainos-sheets/`)에서 바로 열 수 �
 
 ## 주요 기능
 
-- **442곡 전체 목록** — 키 배지, 곡명, `수정본`·`부분` 태그
+- **442곡 전체 목록** — 키 배지, 곡명, `수정본`·`부분` 태그, 최근 콘티에 포함된 곡은 `최근 MM/DD` 배지
+- **콘티 히스토리 탭** — 주일 2부 찬양 콘티를 최신순 카드로 정리(순서·키 배지·곡명 링크·유튜브 버튼·곡 수). `전체 악보` / `콘티 히스토리` 상단 탭으로 전환
 - **곡 클릭** → 해당 PDF의 공개 Google Drive 링크(`https://drive.google.com/file/d/{ID}/view`)를 새 탭으로 열기
 - **상단 `구글 드라이브 폴더 열기`** → [악보 폴더](https://drive.google.com/drive/folders/13YXphwwCb7uj-gTIDcYOlOppRsjtrdvE)
 - **필터** — 전체 보기 / `[수정]만` / `유튜브 있음`
@@ -31,3 +32,19 @@ const PRELOADED_YT = {
 ### 2) 이 브라우저에만 저장하는 개인 링크
 
 곡 행의 `+ 유튜브` 버튼 → URL 입력 → 저장. `localStorage`의 `yt_{파일 ID}`에 저장되며, 같은 브라우저에서만 보입니다. 공용 링크가 있는 곡은 개인 링크가 우선하며, 삭제하면 그 브라우저에서는 링크가 숨겨집니다(공용 링크 자체는 저장소에 그대로 유지).
+
+## 콘티 히스토리 추가
+
+`work/build_ainos_sheets.py`의 `CONTI_HISTORY` 리스트에 항목을 추가하고 `python3 work/build_ainos_sheets.py`로 다시 빌드합니다.
+
+```python
+{
+    "date": "2027-01-03",
+    "label": "주일 2부",
+    "songs": [
+        {"id": "<Google Drive 파일 ID>", "key": "G", "title": "곡명"},
+    ],
+}
+```
+
+카드는 날짜 최신순으로 자동 정렬되고, `전체 악보` 목록의 해당 곡에는 가장 최신 콘티 날짜의 `최근 MM/DD` 배지가 자동으로 붙습니다. 목록에 있는 ID가 `downloads/docs_work/current.json`에 없으면 빌드가 중단됩니다.
